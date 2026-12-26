@@ -362,7 +362,9 @@
     "intro": "Every book of yours is here. Choose a spine to open it, or start a new one on the far right.",
     "newBook": "+ New book",
     "newBookAria": "New book",
-    "untitled": "Untitled"
+    "untitled": "Untitled",
+    "login": "Sign in",
+    "onlyHere": "Your books exist only in this browser. If you clear its data, or switch devices or browsers, you will not be able to open them. You can always make a new book from the same birth details."
   },
   "book": {
     "metaTitle": "Book",
@@ -530,7 +532,8 @@
       "今年與平輩、夥伴": "Peers and partners this year",
       "今年與朋友、下屬": "Friends and subordinates this year",
       "今年與長輩、上司": "Elders and superiors this year"
-    }
+    },
+    "hintClosed": "This chapter is not available yet."
   },
   "claim": {
     "metaTitle": "Keep your books",
@@ -551,9 +554,35 @@
       "noBooks": "There are no books in this browser. If your books are on another device, keep them from there.",
       "alreadyTo": "These books already belong to {email}.",
       "already": "These books have already been kept.",
-      "taken": "This email already has another account. Sign in to that account, or use a different email.",
+      "taken": "This email already has books kept under it. Sign in with it, or use a different email.",
       "rate_limited": "We just sent one. Please wait a few minutes and try again.",
       "unknown": "We could not send the confirmation email just now. Please try again later."
+    },
+    "haveAccount": "Already kept your books?",
+    "login": "Sign in with email"
+  },
+  "login": {
+    "metaTitle": "Sign in",
+    "title": "Sign in",
+    "intro": "Books you have kept are held under your email. Enter that address and we will send you a code to open your books in this browser.",
+    "email": "Email",
+    "send": "Send a code",
+    "working": "One moment",
+    "sent": "If {email} has books kept under it, a sign-in email is on its way. Enter the code from the email; if it only has a link, open the link in this browser.",
+    "code": "Code",
+    "enter": "Sign in",
+    "restart": "Use another email, or send again",
+    "atRisk": "{count, plural, one {This browser has # book that has not been kept. Once you sign in, it can no longer be opened or recovered.} other {This browser has # books that have not been kept. Once you sign in, they can no longer be opened or recovered.}}",
+    "claimInstead": "Keep these books under a different email first",
+    "acknowledge": "I understand, and do not need the unkept books in this browser.",
+    "already": "You are signed in as {email}.",
+    "toShelf": "Back to your shelf",
+    "linkFailed": "This sign-in link has expired, or was opened in a different browser. Please send it again.",
+    "errors": {
+      "invalid": "This email address looks incomplete. Please check it again.",
+      "rate_limited": "Too many tries just now. Please wait a few minutes and try again.",
+      "badCode": "That code is wrong or has expired. Please check it, or send a new one.",
+      "unknown": "We could not sign you in just now. Please try again later."
     }
   },
   "pay": {
@@ -612,7 +641,8 @@
       "noBook": "We could not find this book.",
       "blocked": "This book cannot be opened right now.",
       "failed": "We could not open the payment page just now. Please try again later."
-    }
+    },
+    "closed": "The deeper chapters of this book are not available yet."
   },
   "account": {
     "metaTitle": "Settings",
@@ -670,7 +700,9 @@
       "gone": "Everything has been deleted. This account and its contents no longer exist.",
       "partial": "Your births, charts and books have been deleted, but the account itself (your email) could not be. We need to do that step on our side — please write to us and we will finish it.",
       "failed": "We could not delete just now. Nothing has been deleted — please try again later."
-    }
+    },
+    "login": "Sign in with email",
+    "signOut": "Sign out of this browser"
   },
   "lexicon": {
     "title": "Library",
@@ -813,5 +845,10 @@
     "back": "Back to the book",
     "unavailable": "This book already has a birth hour, or its birth details can't be read, so it can't be estimated.",
     "awaitCta": "Don't know your hour? Try an estimate (testing)"
+  },
+  "emailClosed": {
+    "notOpen": "Saving books with an email is not available yet.",
+    "onlyHere": "Your books exist only in this browser. If you clear its data, or switch devices or browsers, you will not be able to open them. You can always make a new book from the same birth details.",
+    "toShelf": "Back to your shelf"
   }
 }

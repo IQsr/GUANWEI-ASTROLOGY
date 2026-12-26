@@ -4,7 +4,9 @@ import { routing } from '@/i18n/routing';
 import { Juanshou } from '@/components/Juanshou';
 import { ClaimForm } from '@/components/ClaimForm';
 import { Link } from '@/i18n/navigation';
-import { safeNext } from '@/lib/journey';
+import { EmailClosed } from '@/components/EmailClosed';
+import { emailOn } from '@/lib/email-switch';
+import { loginHref, safeNext } from '@/lib/journey';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -54,6 +56,7 @@ export default async function ClaimPage({
    */
   const query = await searchParams;
   const t = await getTranslations('claim');
+  if (!emailOn()) return <EmailClosed title={t('title')} />;
   const next = safeNext(query.next);
   const from = safeNext(query.from);
   const forCutting = Boolean(next?.startsWith('/pay/'));
@@ -84,6 +87,12 @@ export default async function ClaimPage({
 
       <div className="banxin">
         <ClaimForm next={next} />
+        <p className="mt-8 text-sm leading-[1.9] text-ink-2">
+          {t('haveAccount')}
+          <Link href={loginHref(next)} className="lian ms-2">
+            {t('login')}
+          </Link>
+        </p>
         {from ? (
           <p className="mt-8">
             <Link href={from} className="lian">

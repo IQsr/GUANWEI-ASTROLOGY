@@ -76,6 +76,7 @@ const ROUTES = [
   '/lexicon/palace/%E5%91%BD%E5%AE%AE',
   '/cast',
   '/claim',
+  '/login',
   '/shelf',
   '/tokens',
   '/tokens/shu',

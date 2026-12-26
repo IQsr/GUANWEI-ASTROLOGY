@@ -37,7 +37,7 @@ try {
   const lexicon = await get('/zh-Hans/lexicon');
   const routes = [
     '/zh-Hans', '/zh-Hans/cast', '/zh-Hans/sample', '/zh-Hans/lexicon', '/zh-Hans/terms', '/zh-Hans/privacy',
-    '/zh-Hans/shelf', '/zh-Hans/claim',
+    '/zh-Hans/shelf', '/zh-Hans/claim', '/zh-Hans/login',
     ...links(sample.html, '/zh-Hans/sample/'),
     ...links(lexicon.html, '/zh-Hans/lexicon/'),
   ];

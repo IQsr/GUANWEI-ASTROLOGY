@@ -72,6 +72,7 @@ const PAGES = [
   ['/cast', '落款'],
   ['/shelf', '書齋'],
   ['/claim', '認領'],
+  ['/login', '登入'],
   [`/book/${BOOK}`, '目次'],
   [`/book/${BOOK}/%E5%BA%8F`, '章'],
   [`/pay/${BOOK}`, '裁書'],

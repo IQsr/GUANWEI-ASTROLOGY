@@ -44,6 +44,17 @@ export function callbackPlan(params: URLSearchParams): CallbackPlan {
   return { kind: 'refresh', next };
 }
 
+/** 登入信如果係連結（未改範本）：同一個落腳點，失敗就返登入頁，唔係認領頁。 */
+export function loginRedirect(origin: string, next: string): string {
+  return `${claimRedirect(origin, next)}&flow=login`;
+}
+
+/** 連結換唔到 session 之後返去邊。 */
+export function failedHref(params: URLSearchParams, next: string): string {
+  const page = params.get('flow') === 'login' ? '/login' : '/claim';
+  return `${page}?link=failed&next=${encodeURIComponent(next)}`;
+}
+
 /** 認領嗰陣畀 Supabase 嘅 `emailRedirectTo`：經 callback，再落返 `next`。 */
 export function claimRedirect(origin: string, next: string): string {
   return `${origin}/api/auth/callback?next=${encodeURIComponent(next)}`;

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseServer } from '@/lib/supabase.server';
-import { callbackPlan } from '@/lib/auth-callback';
+import { callbackPlan, failedHref } from '@/lib/auth-callback';
 
 /**
  * 認領驗證信嘅落腳點。判斷喺 `lib/auth-callback.ts`（測過）。
@@ -16,7 +16,7 @@ export async function GET(req: Request): Promise<Response> {
   const supabase = supabaseServer();
 
   const failed = () =>
-    NextResponse.redirect(new URL(`/claim?link=failed&next=${encodeURIComponent(plan.next)}`, url.origin));
+    NextResponse.redirect(new URL(failedHref(url.searchParams, plan.next), url.origin));
 
   if (plan.kind === 'failed') {
     console.error('[auth] 驗證連結帶住錯誤返嚟：' + (url.searchParams.get('error_code') ?? url.searchParams.get('error')));

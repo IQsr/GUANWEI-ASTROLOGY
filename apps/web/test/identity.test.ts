@@ -97,7 +97,7 @@ describe('⚠ 認咗領就唔好再寄信', () => {
 
 describe('寄唔到嗰陣講人話', () => {
   it.each([
-    ['taken', '另一個帳號'],
+    ['taken', '用它登入'],
     ['rate_limited', '等幾分鐘'],
     ['invalid', '不完整'],
     ['unknown', '稍後再試'],

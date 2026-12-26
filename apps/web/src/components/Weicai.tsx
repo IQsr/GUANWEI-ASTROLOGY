@@ -23,6 +23,7 @@ export function Weicai({
   bookId,
   slug,
   isAnonymous,
+  closed = false,
 }: {
   title: string;
   /** 呢一版有幾多格、係乜嘢格。⚠ 格嘅名唔係內容（0006）。 */
@@ -32,6 +33,8 @@ export function Weicai({
   bookId: string;
   slug: string;
   isAnonymous: boolean;
+  /** 而家裁唔到（留電郵收起咗）：唔出粒掣，得一句。 */
+  closed?: boolean;
 }) {
   const t = useTranslations('weicai');
   const target = cutTarget(bookId, isAnonymous, slug);
@@ -84,13 +87,15 @@ export function Weicai({
         * 而且佢喺紙外面 —— 一版未裁開嘅紙上面唔會印住點樣買佢。
         */}
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link href={target.href} className="btn-mo">
-          {t('cut')}
-          <span className="btn-jiantou" aria-hidden="true">→</span>
-        </Link>
+        {closed ? null : (
+          <Link href={target.href} className="btn-mo">
+            {t('cut')}
+            <span className="btn-jiantou" aria-hidden="true">→</span>
+          </Link>
+        )}
         {/* 裁開之前講清楚會發生乜：一次過、成本書、唔係逐章 */}
         <p className="text-cap leading-[1.9] tracking-[0.08em] text-ink-3">
-          {isAnonymous ? t('hintAnonymous') : t('hintClaimed')}
+          {closed ? t('hintClosed') : isAnonymous ? t('hintAnonymous') : t('hintClaimed')}
         </p>
       </div>
     </div>

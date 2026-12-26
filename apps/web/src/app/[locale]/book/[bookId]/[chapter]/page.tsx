@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { emailOn } from '@/lib/email-switch';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Juanshou, backToContents } from '@/components/Juanshou';
 import { routing } from '@/i18n/routing';
@@ -201,6 +202,7 @@ export default async function ChapterPage({
                 bookId={bookId}
                 slug={here.slug}
                 isAnonymous={isAnonymous}
+                closed={isAnonymous && !emailOn()}
               />
             ) : (
               /*

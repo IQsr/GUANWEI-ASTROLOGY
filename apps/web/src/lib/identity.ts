@@ -49,6 +49,10 @@ export function normaliseEmail(raw: unknown): string {
   return typeof raw === 'string' ? raw.trim().toLowerCase() : '';
 }
 
+export function isEmail(email: string): boolean {
+  return EMAIL.test(email);
+}
+
 export async function claim(
   port: IdentityPort,
   raw: unknown,
@@ -56,7 +60,7 @@ export async function claim(
 ): Promise<ClaimResult> {
   const email = normaliseEmail(raw);
 
-  if (!EMAIL.test(email)) {
+  if (!isEmail(email)) {
     return { ok: false, code: 'invalid' };
   }
 

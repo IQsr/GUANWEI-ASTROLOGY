@@ -103,7 +103,8 @@ export type ShelfPort = {
 };
 
 export type ShelfView =
-  | { kind: 'ok'; spines: Spine[]; prompt: ClaimPrompt | null }
+  /** `signedIn`：已經用電郵認領／登入。未係就畀條路去登入。 */
+  | { kind: 'ok'; spines: Spine[]; prompt: ClaimPrompt | null; signedIn: boolean }
   /**
    * ⚠ 撈唔到。
    *
@@ -132,6 +133,7 @@ export async function shelfView(port: ShelfPort, w: ShelfWords): Promise<ShelfVi
   return {
     kind: 'ok',
     spines: shelf(books, w),
+    signedIn: reader !== null && !reader.isAnonymous,
     prompt: reader
       ? claimPromptFor('shelf', {
           isAnonymous: reader.isAnonymous,

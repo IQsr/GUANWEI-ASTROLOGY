@@ -7,9 +7,11 @@ import { Juanshou } from '@/components/Juanshou';
 import { NightScene } from '@/components/NightScene';
 import { Chongpai } from '@/components/Chongpai';
 import { DeleteForm, ExportButton } from '@/components/AccountForms';
+import { emailOn } from '@/lib/email-switch';
 import { recastHref, recastRows } from '@/lib/account';
 import { bookVersions, currentAccount } from '@/lib/account.server';
 import type { Pinned } from '@/lib/chongpai';
+import { signOutAction } from './actions';
 
 /**
  * 設定（工單 G4 · 架構 §10 · docs/rules.md R-008）
@@ -79,6 +81,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         <Juanshou back="shelf" title={t('title')} nav="account" />
         <p className="banxin an-ban p-6 text-body leading-[1.95] sm:p-8">
           {t('noBooks')}
+          {emailOn() ? (
+            <Link href="/login?next=/account" className="lian ms-2">
+              {t('login')}
+            </Link>
+          ) : null}
         </p>
       </main>
     );
@@ -91,8 +98,16 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         <NightScene variant="table" />
       <Juanshou back="shelf" title={t('title')} nav="account" />
       <p className="banxin text-sm leading-[1.9] text-ink-2">
-        {account.email ?? t('unclaimed')}
+        {account.email ?? (emailOn() ? t('unclaimed') : tShelf('onlyHere'))}
       </p>
+      {/* ⚠ 匿名讀者冇登出：登出即係永久失去啲書 */}
+      {account.isAnonymous ? null : (
+        <form action={signOutAction} className="banxin mt-4">
+          <button type="submit" className="lian text-sm">
+            {t('signOut')}
+          </button>
+        </form>
+      )}
 
       {/* 三件事，三張卡（重新設計第四期 · 參考稿閱讀卡） */}
       <div className="banxin mt-10 flex flex-col gap-6">

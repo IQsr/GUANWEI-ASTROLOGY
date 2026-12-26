@@ -33,6 +33,24 @@ export async function currentAccount(): Promise<AccountReader | null> {
   return { id: auth.user.id, email: data.email, isAnonymous: data.is_anonymous };
 }
 
+/**
+ * 登出：只限已認領嘅讀者，只登出呢部瀏覽器。
+ * ⚠ 匿名 session 一登出，啲書就永遠攞唔返 —— action 係公開 endpoint，所以喺度再擋。
+ */
+export async function signOutClaimed(): Promise<boolean> {
+  try {
+    const sb = supabaseServer();
+    const { data } = await sb.auth.getUser();
+    if (!data.user || data.user.is_anonymous !== false) return false;
+    const { error } = await sb.auth.signOut({ scope: 'local' });
+    if (error) throw error;
+    return true;
+  } catch (error) {
+    console.error('[account] sign out', error);
+    return false;
+  }
+}
+
 /** 逐本書嘅三個鎖死咗嘅版本值（R-008）。 */
 export async function bookVersions(): Promise<BookVersions[]> {
   const { data, error } = await supabaseServer()
