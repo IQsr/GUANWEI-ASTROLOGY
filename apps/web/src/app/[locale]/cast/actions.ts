@@ -10,6 +10,7 @@ import { getLocale } from 'next-intl/server';
 import { hans, isHans } from '@/lib/hans';
 import { englishChapters, englishTitle, isEnglish } from '@/lib/english';
 import { isJapanese, japaneseChapters, japaneseTitle } from '@/lib/japanese';
+import { lunarYearAt } from '@/lib/lunar-year';
 
 /**
  * 排盤（工單 E4 · 架構 §9）
@@ -113,7 +114,7 @@ export async function castChart(raw: unknown): Promise<CastOutcome> {
     /* 正文用本書個 token 做 seed —— 重生成出返嚟係同一本書（C8b 可重現）。 */
     const chapters = createBookChapters(chart, {
       seed: fields.token,
-      year: new Date().getFullYear(),
+      year: lunarYearAt(new Date()),
       solar: req.solar,
       place: req.place.label,
       birthSex: req.sex,

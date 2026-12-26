@@ -1,6 +1,7 @@
 import 'server-only';
 import { supabaseServer } from '@/lib/supabase.server';
 import type { ChapterMeta, JuanPort } from '@/lib/juan-view';
+import { lunarYearAt } from '@/lib/lunar-year';
 
 /**
  * 命書嘅真 adapter（工單 F1）
@@ -102,8 +103,8 @@ export function serverJuan(): JuanPort {
       if (error) throw error;
       const chart = Array.isArray(data?.charts) ? data?.charts[0] : data?.charts;
       if (!chart?.payload) return null;
-      /* 寫書嗰年：同成書嗰陣（server 時鐘，UTC）畀 `annual()` 嘅年一樣 */
-      return { payload: chart.payload, year: new Date(data!.created_at as string).getUTCFullYear() };
+      /* 寫書嗰個農曆年：同成書嗰陣畀 `annual()` 嘅年行同一個函數 */
+      return { payload: chart.payload, year: lunarYearAt(new Date(data!.created_at as string)) };
     },
 
     async leads(bookId) {
