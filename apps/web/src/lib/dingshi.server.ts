@@ -13,6 +13,7 @@ import {
 } from '@guanwei/content';
 import { supabaseServer } from '@/lib/supabase.server';
 import type { Asked, Step, Verdict } from '@/lib/dingshi-types';
+import { lunarYearAt } from '@/lib/lunar-year';
 
 export type { Asked, Step, Verdict };
 
@@ -60,7 +61,7 @@ export function prepare(input: Omit<BirthInput, 'time'>, band: number | null) {
   if (cs.length === 0) return null;
   const born = cs[0]!.chart.lunar.y;
   /* 十八歲之後到上年（同回看過去一樣）：細個嘅事唔記得，今年未過完 */
-  const preds = cs.map((c) => predictions(c.chart, born + 17, new Date().getFullYear() - 1));
+  const preds = cs.map((c) => predictions(c.chart, born + 17, lunarYearAt(new Date()) - 1));
   return { band: only ? band : null, cs, born, preds };
 }
 
