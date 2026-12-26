@@ -103,6 +103,11 @@ export function claimHref(opts: { next?: string | null; from?: string | null } =
   return s ? `/claim?${s}` : '/claim';
 }
 
+/** 登入頁，帶住登入完去邊。 */
+export function loginHref(next?: string | null): string {
+  return next ? `/login?${new URLSearchParams({ next })}` : '/login';
+}
+
 /**
  * 未裁章嗰粒「裁開」去邊。
  *

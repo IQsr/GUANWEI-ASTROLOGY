@@ -88,6 +88,7 @@ export const DISALLOWED = [
   '/shelf',
   '/book',
   '/claim',
+  '/login',
   '/account',
   '/pay',
   '/api',

@@ -141,7 +141,7 @@ try {
   const labEn = await fetch(`${BASE}/en/skylab`, { redirect: 'manual' });
   check('/en/skylab', labEn.status === 301 && (labEn.headers.get('location') ?? '').endsWith('/skylab'), `HTTP ${labEn.status} → ${labEn.headers.get('location')}`);
   check('sitemap 中文 encode', locs.some((l) => l.includes('%E7%B4%AB%E5%BE%AE')), '搵唔到 encode 咗嘅紫微');
-  for (const leak of ['/cast', '/shelf', '/book', '/claim', '/account', '/pay']) {
+  for (const leak of ['/cast', '/shelf', '/book', '/claim', '/login', '/account', '/pay']) {
     check('sitemap 白名單', !locs.some((l) => l.includes(leak)), `私密層 ${leak} 漏咗入 sitemap`);
   }
 
@@ -178,7 +178,7 @@ try {
 
   /* ── 四、robots 內容 ──────────────────────────────── */
   const txt = await fetch(`${BASE}/robots.txt`).then((r) => r.text());
-  for (const p of ['/cast', '/shelf', '/book', '/claim', '/account', '/pay', '/api']) {
+  for (const p of ['/cast', '/shelf', '/book', '/claim', '/login', '/account', '/pay', '/api']) {
     check('robots', txt.includes(`Disallow: ${p}`), `冇擋 ${p}`);
   }
   check('robots sitemap', /Sitemap:\s*\S+\/sitemap\.xml/.test(txt), '冇指去 sitemap');
@@ -221,6 +221,7 @@ try {
   for (const path of [
     '/cast',
     '/claim',
+    '/login',
     '/shelf',
     '/book/00000000-0000-0000-0000-000000000000',
     '/book/00000000-0000-0000-0000-000000000000/ming',
@@ -245,7 +246,7 @@ try {
    * 第一個位就係啱啱題完名）。一個喺嗰度講緊「升級」嘅版面，
    * 就係將付款提早咗一幕。
    */
-  for (const path of ['/claim', '/cast']) {
+  for (const path of ['/claim', '/login', '/cast']) {
     const html = await fetch(`${BASE}${path}`).then((r) => r.text());
     for (const word of ['升級', '免費試', '優惠', '限時', '£', '$', '訂閱']) {
       check(`${path} 唔賣嘢`, !visibleText(html).includes(word), `出現咗「${word}」`);
@@ -268,7 +269,7 @@ try {
    */
   const PRICEY = ['升級', '免費試', '優惠', '限時', '訂閱', 'US$', '£'];
   let scanned = 0;
-  for (const path of TOKEN_PAGES.concat(['/', '/lexicon', '/cast', '/claim', '/shelf'])) {
+  for (const path of TOKEN_PAGES.concat(['/', '/lexicon', '/cast', '/claim', '/login', '/shelf'])) {
     const res = await fetch(`${BASE}${path}`);
     if (!res.headers.get('content-type')?.includes('text/html')) continue;
     const text = visibleText(await res.text());

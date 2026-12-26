@@ -1202,6 +1202,11 @@
   color: #eee6d8;
 }
 
+/* 書架下面嗰句提醒：版底永遠係暗，字色跟 .jia-tou p */
+.zhai-tixing {
+  color: rgb(238 230 216 / 0.8);
+}
+
 /* 一層書：底貼住層板面 */
 .jia-ceng {
   position: absolute;

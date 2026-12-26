@@ -42,7 +42,7 @@ const SKYLAB = '/skylab';
  * 佢哋係靜態頁，而且藏經閣係全站唯一嘅流量入口（D1）。
  * 所以 session 續期只喺私密層行：公開層唔會因為 Supabase 有事而受影響。
  */
-const PRIVATE = ['/shelf', '/book', '/claim', '/account', '/pay'];
+const PRIVATE = ['/shelf', '/book', '/claim', '/login', '/account', '/pay'];
 
 function isPrivate(pathname: string): boolean {
   const bare = routing.locales.reduce(

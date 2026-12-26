@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Juanshou, backToContents } from '@/components/Juanshou';
+import { emailOn } from '@/lib/email-switch';
 import { chapterHref, claimHref, contentsHref, payHref, safeSlug } from '@/lib/journey';
 import { CaishuForm } from '@/components/CaishuForm';
 import { PAY_BLOCKED, payGate, priceLabel, returnState } from '@/lib/pay';
@@ -123,6 +124,21 @@ export default async function PayPage({
     if (why === 'anonymous') return claimHref({ next: payHref(bookId, ch), from: back.href });
     if (why === 'already-paid') return onward.href;
     return fallback;
+  }
+
+  /* 留電郵收起咗，匿名讀者認領唔到，亦即係裁唔到：照實講，唔好帶佢去一版填唔到嘅表 */
+  if (gate.can === 'no' && gate.why === 'anonymous' && !emailOn()) {
+    return (
+      <main className="juan tai">
+        <Juanshou back={back} title={t('title')} step={4} />
+        <p className="banxin text-body leading-[1.95]">{t('closed')}</p>
+        <div className="banxin mt-10">
+          <Link href={back.href} className="btn-mo">
+            {t('back')}
+          </Link>
+        </div>
+      </main>
+    );
   }
 
   if (gate.can !== 'checkout') {

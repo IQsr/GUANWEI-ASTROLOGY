@@ -4,6 +4,7 @@ import { claim } from '@/lib/identity';
 import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { serverIdentity } from '@/lib/identity.server';
+import { emailOn } from '@/lib/email-switch';
 import { safeNext } from '@/lib/journey';
 import { claimRedirect } from '@/lib/auth-callback';
 
@@ -16,6 +17,8 @@ export type ClaimState = { ok: boolean; message: string } | null;
  * `lib/identity.server.ts`（冇跑過，但冇判斷）。呢度淨係接返一齊。
  */
 export async function claimAction(_prev: ClaimState, formData: FormData): Promise<ClaimState> {
+  /* action 係公開 endpoint：收起咗就唔准寄 */
+  if (!emailOn()) return { ok: false, message: (await getTranslations('emailClosed'))('notOpen') };
   try {
     /*
      * 認領完落喺邊：表單帶住嘅 `next`（驗過係站內路徑），冇就書齋。

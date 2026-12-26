@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { Juanshou } from '@/components/Juanshou';
 import { Shelf } from '@/components/Shelf';
+import { emailOn } from '@/lib/email-switch';
 import { shelfView } from '@/lib/shelf';
 import { serverShelf } from '@/lib/shelf.server';
 import { bookTitleFor } from '@/lib/japanese';
@@ -91,6 +92,11 @@ export default async function ShelfPage({ params }: { params: Promise<{ locale: 
         <Link href="/account" className="transition-colors duration-200">
           {tNav('account')}
         </Link>
+        {view.signedIn || !emailOn() ? null : (
+          <Link href="/login" className="transition-colors duration-200">
+            {t('login')}
+          </Link>
+        )}
       </nav>
     </>
   );
@@ -104,7 +110,14 @@ export default async function ShelfPage({ params }: { params: Promise<{ locale: 
         * 認領提示第二個位：第二次回訪，書架下面**一條界欄**（架構 §4）。
         * 唔擋路、撳唔走 —— 佢本來就唔阻住你。
         */}
-      {view.prompt ? (
+      {!emailOn() ? (
+        /* 留電郵收起咗：有未認領嘅書就一直講，因為冇第二個方法救 */
+        !view.signedIn && view.spines.some((s) => s.kind !== 'new') ? (
+          <p className="banxin mt-10 border-y jielan py-4 font-sans text-sm leading-[1.9] zhai-tixing">
+            {t('onlyHere')}
+          </p>
+        ) : null
+      ) : view.prompt ? (
         <p className="banxin mt-10 border-y jielan py-4 font-sans text-sm leading-[1.9] text-ink-3">
           {t('claimPrompt')}
           <Link href="/claim" className="ms-2 text-indigo transition-colors duration-[240ms] hover:text-ink">

@@ -127,6 +127,7 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook
    | `STRIPE_SECRET_KEY`、`STRIPE_WEBHOOK_SECRET`、`PAY_WEBHOOK_TOKEN` | 見一之二 | 開咗 Stripe 先加 |
    | `GUANWEI_TOKENS` | — | ❌ **唔好設**（設咗 `/tokens` 樣板頁會公開） |
    | `GUANWEI_INDEXABLE` | `1` | ❌ 試部署唔好設；正式域名上線先設（冇佢全站 `X-Robots-Tag: noindex`） |
+   | `GUANWEI_EMAIL` | `1` | ❌ 寄信設定好先設（冇佢就收起「留電郵認領」同登入）。**開始收費之前一定要開** |
 
    ⚠ **service role key 唔使**（2026-09-29 起網站唔再用）。
 
@@ -135,6 +136,10 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook
    - 抄個 `*.vercel.app` 網址，填返 `NEXT_PUBLIC_SITE_URL`，再撳 **Redeploy**
    - **Supabase** → Authentication → URL Configuration → **Redirect URLs** 加
      `https://<你個項目>.vercel.app/api/auth/callback`（漏咗認領信條連結會失效）
+   - **Supabase** → Authentication → Emails → **SMTP Settings**：駁自己嘅寄信服務。
+     唔駁嘅話，Supabase 只會寄信畀你個 organization 嘅成員，讀者認領同登入都收唔到信
+   - Supabase → Authentication → Emails → **Magic link or OTP** 範本：加 `{{ .Token }}`（登入驗證碼）。
+     漏咗嘅話封信只得連結，而連結只喺寄信嗰部瀏覽器開得到
    - Supabase → Authentication → Rate Limits：匿名登入每個 IP 每個鐘 **20**
 
 `apps/web/vercel.json` 將 function 擺喺都柏林（`dub1`）：線上 Supabase 喺 `eu-west-1`（Ireland），

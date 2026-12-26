@@ -1,8 +1,15 @@
 'use server';
 
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { redirect } from '@/i18n/navigation';
 import { canDelete, exportFilename } from '@/lib/account';
-import { deleteAccount, exportData } from '@/lib/account.server';
+import { deleteAccount, exportData, signOutClaimed } from '@/lib/account.server';
+
+/** 登出呢部瀏覽器。登唔出就留喺設定頁，唔好扮登出咗。 */
+export async function signOutAction(): Promise<void> {
+  const done = await signOutClaimed();
+  redirect({ href: done ? '/' : '/account', locale: await getLocale() });
+}
 
 export type ExportState = { ok: true; filename: string; json: string } | { ok: false; message: string } | null;
 export type DeleteState = { ok: boolean; message: string } | null;
