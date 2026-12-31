@@ -31,6 +31,15 @@ it('the public sample uses the same creation pipeline',async()=>{
  expect(sample.drafts.find(c=>c.slug==='給你的話')!.reading?.writer).toBe('epilogue-reader-v1');
 });
 
+it('示範命書同真書用同一個開關：開咗綜合判讀層，樣板嘅財帛、這一年都係新版',async()=>{
+ vi.stubEnv('SYNTHESIS_BOOKS','1');vi.resetModules();
+ try{
+  const {sampleBook}=await import('@/lib/sample-book');
+  const drafts=sampleBook()!.drafts;
+  for(const slug of ['財帛','這一年'])expect(drafts.find(c=>c.slug===slug)!.reading?.writer).toBe('synthesis-v1');
+ }finally{vi.unstubAllEnvs();vi.resetModules();}
+});
+
 it('the actual cast/save path preserves the five random book conclusions and references through serialization',async()=>{
  const {castChart}=await import('@/app/[locale]/cast/actions');
  for(const sample of randomFive){

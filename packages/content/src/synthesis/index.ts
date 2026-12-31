@@ -177,7 +177,7 @@ const BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
 const OPPOSITE = (b: string) => BRANCHES[(BRANCHES.indexOf(b) + 6) % 12]!;
 const WEAK = ['子', '午', '卯', '酉'];
 /** 宮名 → 讀者話題（今年章講「同X有關嘅錢」用）。 */
-const TOPIC: Record<string, string> = {
+export const TOPIC: Record<string, string> = {
   // 2026-10-28：要放得入「在X方面」「和X有關的錢」兩種句式；唔好有「和」、唔好用「你自己」
   命宮: '個人發展', 兄弟: '兄弟姊妹、平輩、合作夥伴', 夫妻: '伴侶、感情', 子女: '子女、親近的後輩', 財帛: '收入', 疾厄: '身體',
   遷移: '外出', 僕役: '朋友、一般往來的下屬', 官祿: '工作', 田宅: '家宅、物業', 福德: '心情、享受', 父母: '長輩、上司',

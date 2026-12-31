@@ -12,6 +12,7 @@ import { chapterDrafts } from '@/lib/chengshu';
 import { readingSegments } from '@/lib/chapter-reading';
 import { createBookChapters, citesFor, localizeMarked, notesFor } from '@/lib/mingshu';
 import { chartLayers } from '@/lib/layers.server';
+import { synthesisBooks } from '@/lib/synthesis-switch';
 import { markBook } from '@/lib/zhu';
 import { zhFor } from '@/lib/hans';
 import allCases from '@/lib/free-ming-preview.json';
@@ -84,7 +85,7 @@ export default async function FreeMingPreview({ params }: { params: Promise<{ lo
   const result = cast(group.birth);
   if (!result.ok) notFound();
   const year = 2026;
-  const sources = createBookChapters(result.value, { seed: group.seed, year, solar: group.birth.solar, place: group.birth.place.label, birthSex:group.birth.sex, birthInput:group.birth });
+  const sources = createBookChapters(result.value, { seed: group.seed, year, solar: group.birth.solar, place: group.birth.place.label, birthSex:group.birth.sex, birthInput:group.birth, synthesis:synthesisBooks() });
   if (!sources) notFound();
   const drafts = chapterDrafts(sources, group.seed);
   const here = drafts.find((d) => d.slug === chapter.slug);

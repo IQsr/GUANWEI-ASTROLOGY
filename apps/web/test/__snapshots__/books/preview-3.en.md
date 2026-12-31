@@ -296,12 +296,12 @@ Your Career Palace is in Mao (one of the twelve positions on the chart), with Ta
 
 ### Your earnings and how you arrange resources
 
-Your Wealth Palace, in Wei, has no major star, so it is read with reference to Tian Tong (the Blessed) and Ju Men (the Great Gate) from the opposite palace in Chou. You're well suited to businesses that help people relax and enjoy themselves. When Tian Tong and Ju Men share a palace, the book emphasises earning through speech, and also requires you to check the flanking palaces and other supporting factors. The key is how much explanation, back and forth and coordination you need before a payment comes through.
+You earn your money through your own efforts, rather than relying on family wealth.
 
 ### Feeling settled after you commit
 
-Your Wellbeing Palace is in Chou, with Tian Tong and Ju Men together. The opposite palace has no major star. Your inner life is rich; a little music and some free time are enough to content you. When Tian Tong and Ju Men share a palace, the book reads emotional investment alongside inner distress and distinguishes how each star undergoes the four transformations. Notice whether you explain your needs clearly or simply keep weighing them up in your mind.
+Your Wellbeing Palace is in Chou, with Tian Tong (the Blessed) and Ju Men (the Great Gate) together. The opposite palace has no major star. Your inner life is rich; a little music and some free time are enough to content you. When Tian Tong and Ju Men share a palace, the book reads emotional investment alongside inner distress and distinguishes how each star undergoes the four transformations. Notice whether you explain your needs clearly or simply keep weighing them up in your mind.
 
-As for timing: over these ten years, put your effort into matters with elders and bosses and take more time over your love life; this year, put your effort into looking after your body and mind and take more time over your work.
+As for timing: over these ten years, put your effort into matters with elders and bosses and take more time over your love life; this year, put your effort into how you arrange your money and take more time over your work.
 
 This book is a base map. How you walk the road ahead is still up to you; come back to these pages whenever you need them.

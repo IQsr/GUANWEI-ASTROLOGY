@@ -308,12 +308,12 @@ You're most at home as a deputy or the one who carries things out; there's no ne
 
 ### Your earnings and how you arrange resources
 
-You earn by taking action and know how to make money with money; you're rarely content with just a salary. Your Wealth Palace is in Wei and borrows Wu Qu (the General) and Tan Lang (the Wolf) from your Wellbeing Palace as a reference. For money in this chart, the key question is how much is really left for your own use after you have opened up new income. The income figure you see is not necessarily the balance you have to spend.
+You have to build things yourself: your career comes first, then money. Support from your parents' generation is harder to rely on; however, you often have to socialise and entertain, but your efforts frequently come to nothing and bring no money in.
 
 ### Feeling settled after you commit
 
-Your peace of mind rests largely on material footing; only when life is secure can you relax. Your Wellbeing Palace is in Chou, with Wu Qu and Tan Lang sharing the palace and Wu Qu turning to Obstruction. This interpretation links your pursuit of wealth with inner enjoyment; having more and feeling more satisfied may progress at different rates.
+Your peace of mind rests largely on material footing; only when life is secure can you relax. Your Wellbeing Palace is in Chou, with Wu Qu (the General) and Tan Lang (the Wolf) sharing the palace and Wu Qu turning to Obstruction. This interpretation links your pursuit of wealth with inner enjoyment; having more and feeling more satisfied may progress at different rates.
 
-As for timing: over these ten years, put your effort into your own interests and state of mind and take more time over working with siblings and peers; this year, put your effort into opportunities out in the world and take more time over matters at home.
+As for timing: over these ten years, put your effort into your own interests and state of mind and take more time over working with siblings and peers; this year, take more time over how you arrange your money.
 
 This book is a base map. How you walk the road ahead is still up to you; come back to these pages whenever you need them.

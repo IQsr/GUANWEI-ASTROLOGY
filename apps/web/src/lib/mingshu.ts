@@ -362,8 +362,11 @@ export function createBookChapters(chart:ZChart,opts:Omit<Parameters<typeof book
  collectCrossDecisions(ledger,cross);
  const p1=collectBookP1Decisions(ledger);
  const book=bookChapters(chart,{...opts,birthSex,crossPalaceReading:true,separateRuleReferences:true,analysisRecorder:ledger,crossAnalysis:cross,conditionalBranches:true,focusedAdvice:true,periodChecks:true,relocateHedges:true,verdictLead:true,ageBands:true});
- const done=book?attachBookAnalysis(chart,withBookP1Epilogue(withReadingEpilogue(chart,withBookP1Chapters(alignReviewedChapters(chart,book),p1,ledger.decisions)),p1,ledger.decisions),ledger):null;
- return done&&opts.synthesis?withSynthesis(chart,opts.year,done):done;
+ if(!book)return null;
+ const chapters=withBookP1Chapters(alignReviewedChapters(chart,book),p1,ledger.decisions);
+ // 綜合判讀章先換，給你的話最後先寫（2026-12-30）：以前倒轉，書尾撮要嘅係讀者見唔到嘅舊財帛、舊今年章
+ const final=opts.synthesis?withSynthesis(chart,opts.year,chapters):chapters;
+ return attachBookAnalysis(chart,withBookP1Epilogue(withReadingEpilogue(chart,final),p1,ledger.decisions),ledger);
 }
 
 /**

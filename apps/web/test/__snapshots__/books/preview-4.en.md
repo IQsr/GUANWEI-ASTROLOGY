@@ -292,12 +292,12 @@ Your Career Palace is in Xu (one of the twelve positions on the chart), held by 
 
 ### Your earnings and how you arrange resources
 
-Your Wealth Palace is in Yin, held by Po Jun (the Vanguard). The opposite palace, your Wellbeing Palace in Shen, holds Wu Qu (the General) and Tian Xiang (the Minister). Your strength is opening up new sources of income, not careful, penny-counting money management. Notice how new ways of earning develop, and how you deal with those who follow your lead and compete once you establish them.
+You first exhaust your inherited family assets, then rebuild your family's prosperity.
 
 ### Feeling settled after you commit
 
-Your Wellbeing Palace is in Shen, with Wu Qu and Tian Xiang together. The opposite palace, your Wealth Palace in Yin, holds Po Jun. Your peace of mind rests largely on material footing; only when life is secure can you relax. Pay attention to whether you can retain your own judgement within other people's arrangements and when you need to decide for yourself.
+Your Wellbeing Palace is in Shen, with Wu Qu (the General) and Tian Xiang (the Minister) together. The opposite palace, your Wealth Palace in Yin, holds Po Jun (the Vanguard). Your peace of mind rests largely on material footing; only when life is secure can you relax. Pay attention to whether you can retain your own judgement within other people's arrangements and when you need to decide for yourself.
 
-As for timing: over these ten years, put your effort into looking after your body and mind and take more time over opportunities out in the world; this year, put your effort into matters with elders and bosses and take more time over your love life.
+As for timing: over these ten years, put your effort into looking after your body and mind and take more time over opportunities out in the world; this year, take more time over your love life.
 
 This book is a base map. How you walk the road ahead is still up to you; come back to these pages whenever you need them.

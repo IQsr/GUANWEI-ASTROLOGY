@@ -12,12 +12,14 @@
  *      D3 只講唔可以點（不能只、不等於、未必）。只數唔判錯，量住改寫前後嘅基準。
  *   E. 編輯筆記（2026-10-27）：正文仲有幾多句 content `isEditorNote` 認得嘅句（新書應該係 0）。
  *   V. 判斷句覆蓋（2026-10-27）：命宮同十一宮嘅結論段，有冇一句帶出處嘅「你…」判斷（plain／pair 結論句）。
+ *   F. 書尾矛盾（2026-12-30）：給你的話「這一年」叫人用力／放慢嘅方面，同今年章總覽唔夾。
  * 只讀唔寫：唔改內容、唔寫 DB。每輪換 seed，唔好淨係睇示範盤同固定樣本。
  *
  * 跑法（apps/web）：npm run audit:book
  *   呢部機 pnpm 被擋：node node_modules/vitest/vitest.mjs run --config vitest.audit.config.ts
  *   LINT_CHARTS=150  盤數
  *   LINT_SEED=…      隨機種子（預設用當日日期，報告會記低，可以重現）
+ *   LINT_SYNTHESIS=0 關綜合判讀層（預設開，同正式站一樣）
  *   LINT_OUT=…       輸出目錄（預設 repo 根 tmp/book-lint/<seed>/）
  */
 import { it } from 'vitest';
@@ -28,6 +30,8 @@ import { createBookChapters } from '@/lib/mingshu';
 import { readingSegments } from '@/lib/chapter-reading';
 
 const PALACES = ['命宮', '兄弟', '夫妻', '子女', '財帛', '疾厄', '遷移', '僕役', '官祿', '田宅', '福德', '父母'] as const;
+/** 正式站開咗綜合判讀層，抽查照跟；LINT_SYNTHESIS=0 先查舊章。 */
+const SYNTHESIS = process.env.LINT_SYNTHESIS !== '0';
 /** 讀本命盤面嘅章；運限章（這十年、這一年、一生十二步）講流年大限四化，唔用 A 檢查。 */
 const NATAL = new Set<string>([...PALACES, '性格的骨架', '身宮與五行局', '給你的話']);
 const TIMING_SLOTS = new Set(['時間']);
@@ -50,6 +54,9 @@ const sentencesOf = (t: string) => t.split(/(?<=[。！？])/).map((x) => x.trim
 /** 出處：statement 第一個 source id 嘅類別（去尾段編號），冇 statements 就記段落 slot。 */
 const sourceKey = (id: string | undefined) => id ? id.replace(/[-.:][^-.:]*\d[^-.:]*$/, '').replace(/^(\S+?:[^-.]+[-.][^-.]+).*$/, '$1') : '(無來源)';
 
+/** F 用：書尾講法 → 今年章總覽嘅話題字。 */
+const PHRASE_TOPIC: [RegExp, string][] = [[/自己的計劃/, '個人發展'], [/兄弟/, '兄弟姊妹'], [/感情/, '伴侶'], [/後輩/, '子女'], [/錢/, '收入'], [/身心/, '身體'],
+  [/外面/, '外出'], [/人脈/, '朋友'], [/工作/, '工作'], [/家裡/, '家宅'], [/心境/, '心情'], [/長輩/, '長輩']];
 type Finding = { check: string; level: 'error' | 'warn'; book: string; chapter: string; slot: string; detail: string; text: string };
 
 function rng(seed: number) { let s = seed >>> 0; return (n: number) => { s = (s * 1103515245 + 12345) % 2147483648; return s % n; }; }
@@ -81,8 +88,18 @@ function birth(r: (n: number) => number): BirthInput {
 }
 
 function lintBook(id: string, input: BirthInput, chart: Chart, out: Finding[], paras: Map<string, Set<string>>, hedges: Hedge[], counts: Map<string, number>, verdicts: Map<string, [number, number]>) {
-  const book = createBookChapters(chart, { seed: id, year: 2026, solar: input.solar, place: input.place.label, birthSex: input.sex, birthInput: input });
+  const book = createBookChapters(chart, { seed: id, year: 2026, solar: input.solar, place: input.place.label, birthSex: input.sex, birthInput: input, synthesis: SYNTHESIS });
   if (!book) { out.push({ check: 'build', level: 'error', book: id, chapter: '-', slot: '-', detail: '成書失敗', text: '' }); return; }
+  // F. 書尾同今年章總覽：獨立重讀讀者見到嘅字，唔用寫書嗰個函數
+  const textOfCh = (slug: string) => book.find((c) => c.slug === slug)?.text ?? '';
+  const overview = textOfCh('這一年').match(/今年整體來看：[^。]*。/)?.[0], close = textOfCh('給你的話').match(/這一年，[^；。]*/)?.[0];
+  if (overview && close) {
+    const bucket = (k: string) => overview.split(/[：；。]/).find((x) => x.startsWith(k)) ?? '';
+    const push = close.match(/力氣放在([^，]+)/)?.[1], slow = close.match(/(?:^這一年，|，)([^，]+)慢一步/)?.[1];
+    const topicOfPhrase = (x: string | undefined) => PHRASE_TOPIC.find(([re]) => x && re.test(x))?.[1];
+    const p = topicOfPhrase(push), s = topicOfPhrase(slow);
+    if ((p && !bucket('有轉好機會').includes(p)) || (s && !bucket('要放慢').includes(s))) out.push({ check: 'F 書尾同今年章唔夾', level: 'error', book: id, chapter: '給你的話', slot: '時間', detail: close, text: overview });
+  }
   const natalHua = new Set(chart.palaces.flatMap((p) => p.stars.filter((s) => s.sihua).map((s) => `${s.name}化${s.sihua}`)));
   const seenLead = new Set<string>();
   for (const ch of book) {
@@ -95,7 +112,7 @@ function lintBook(id: string, input: BirthInput, chart: Chart, out: Finding[], p
       if ((PALACES as readonly string[]).includes(ch.slug) && seg.slot === '結論' && !seenLead.has(ch.slug)) {
         seenLead.add(ch.slug);
         const v = verdicts.get(ch.slug) ?? [0, 0];
-        v[1]++; if (seg.statements?.some((l) => l.source_ids.some((x) => /^(plain|pair|(?:ming|health)\.verdict)\./.test(x)))) v[0]++;
+        v[1]++; if (seg.statements?.some((l) => l.source_ids.some((x) => /^(plain|pair|syn|(?:ming|health)\.verdict)\./.test(x)))) v[0]++;
         verdicts.set(ch.slug, v);
       }
       // D. 兜圈句（運限章都計：盲評亦嫌佢哋）

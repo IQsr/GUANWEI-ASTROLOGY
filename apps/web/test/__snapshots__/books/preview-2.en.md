@@ -300,12 +300,12 @@ Your Career Palace is in Shen (one of the twelve positions on the chart), with W
 
 ### Your earnings and how you arrange resources
 
-Your Wealth Palace is in Zi, held by Zi Wei (the Emperor). The opposite palace, your Wellbeing Palace in Wu, holds Tan Lang (the Wolf). Your sources of income are usually ample, but the money doesn't easily stay put. When Zi Wei sits alone, the book explicitly says that plentiful sources of income do not necessarily lead to savings. The key is how many resources you can access and direct, then how much becomes available for your own use.
+You have several sources of income.
 
 ### Feeling settled after you commit
 
-Your Wellbeing Palace is in Wu, held by Tan Lang. The opposite palace, your Wealth Palace in Zi, holds Zi Wei. When you enjoy yourself you easily let go, and there's always one pastime you throw yourself into. When Tan Lang sits alone, the book takes deep absorption in an interest as its theme, then makes further distinctions according to Recognition, literary stars, void stars, Hua Gai and romance stars. Notice whether your interests enrich your life and whether you can decide how much to put into them.
+Your Wellbeing Palace is in Wu, held by Tan Lang (the Wolf). The opposite palace, your Wealth Palace in Zi, holds Zi Wei (the Emperor). When you enjoy yourself you easily let go, and there's always one pastime you throw yourself into. When Tan Lang sits alone, the book takes deep absorption in an interest as its theme, then makes further distinctions according to Recognition, literary stars, void stars, Hua Gai and romance stars. Notice whether your interests enrich your life and whether you can decide how much to put into them.
 
-As for timing: over these ten years, put your effort into looking after your body and mind and take more time over working with siblings and peers; this year, put your effort into matters with elders and bosses and take more time over your love life.
+As for timing: over these ten years, put your effort into looking after your body and mind and take more time over working with siblings and peers; this year, put your effort into matters at home and take more time over your love life.
 
 This book is a base map. How you walk the road ahead is still up to you; come back to these pages whenever you need them.
