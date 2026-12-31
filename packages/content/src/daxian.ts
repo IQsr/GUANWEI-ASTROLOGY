@@ -10,7 +10,7 @@ import pivotsRaw from './daxian/pivots.json';
 import eventsRaw from './daxian/events.json';
 import quanshuLookbackRaw from './daxian/quanshu-lookback.json';
 import lookbackExamplesRaw from './daxian/lookback-examples.json';
-import { bookBrightness, synthLookback, LOOKBACK_CLAIMS, type LookbackLine } from './synthesis';
+import { bookBrightness, synthLookback, LOOKBACK_CLAIMS, OVERVIEW_ID, TOPIC, type LookbackLine } from './synthesis';
 import { CORPUS, cjkCount, normaliseForMatch } from './lexicon';
 import { scanForbidden } from './lint';
 import { scanPlain } from './plain';
@@ -617,6 +617,23 @@ export function adviceBrief(hits: readonly PeriodHit[], scope: '這十年' | '�
   if (lu && ji) return `${scope}，力氣放在${ADVICE_ON[lu]}，${ADVICE_ON[ji]}慢一步`;
   if (lu) return `${scope}，力氣放在${ADVICE_ON[lu]}`;
   return `${scope}，${ADVICE_ON[ji!]}慢一步`;
+}
+
+/**
+ * 給你的話「這一年」一句（2026-12-30）：跟今年章章首總覽，書尾唔可以叫人喺總覽話要放慢嘅方面用力。
+ * 力氣放在＝淨係「有轉好機會」嘅第一個方面；慢一步＝「要放慢」嘅第一個方面；兩樣都冇先講「有機會、同時要防」嗰個。
+ * 句式同 `adviceBrief` 一樣，英日已經譯到。冇總覽（話題少過兩個）回 null，書尾就唔講今年。
+ * 「身體」唔做慢一步：「照顧自己的身心慢一步」會讀成遲啲先照顧自己。
+ */
+export function synthYearBrief(segs: readonly { statements?: readonly { text: string; source_ids: readonly string[] }[] }[]): string | null {
+  const text = segs.flatMap((s) => s.statements ?? []).find((l) => l.source_ids.includes(OVERVIEW_ID))?.text;
+  if (!text) return null;
+  const pick = (label: string, skip?: string) => [...(text.split(/[：；。]/).find((x) => x.startsWith(label)) ?? '').matchAll(/「([^」]+)」/g)]
+    .map((m) => Object.keys(TOPIC).find((p) => TOPIC[p] === m[1])).filter((p): p is string => !!p && p !== skip).map((p) => ADVICE_ON[p]!)[0];
+  const good = pick('有轉好機會'), slow = pick('要放慢', '疾厄'), both = pick('有機會、同時要防');
+  if (good) return `這一年，力氣放在${good}${slow ? `，${slow}慢一步` : ''}`;
+  if (slow) return `這一年，${slow}慢一步`;
+  return both ? `這一年，${both}進退都要想清楚` : null;
 }
 
 /** 寫書嗰年嘅虛歲同大限。未起運回第一個大限，`started: false`。 */

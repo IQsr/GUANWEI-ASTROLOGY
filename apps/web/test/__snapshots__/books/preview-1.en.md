@@ -284,12 +284,12 @@ Your Career Palace is in Zi (one of the twelve positions on the chart), held by 
 
 ### Your earnings and how you arrange resources
 
-Your Wealth Palace is in Chen, held by Qi Sha (the Warrior). The opposite palace, your Wellbeing Palace in Xu, holds Lian Zhen (the Upright) and Tian Fu (the Treasury). You come to hold the purse strings, and you lean towards attack rather than defence, earning by opening new ground. When Qi Sha sits alone, the book emphasises mobilising resources for new ventures, but lists receiving Abundance as an important prerequisite. The key is how many resources you actually control, then what limits apply to what you put in and get back.
+The finances you manage can reach a substantial scale; however, you face one setback in your pursuit of money and have to go through risk before you can become wealthy.
 
 ### Feeling settled after you commit
 
-Your Wellbeing Palace is in Xu, with Lian Zhen and Tian Fu together. The opposite palace, your Wealth Palace in Chen, holds Qi Sha. You're calmest with something worth throwing yourself into; idleness makes you restless. With Lian Zhen and Tian Fu in the same palace, the book allows for finding contentment while busy, while also distinguishing conditions involving harsh stars, Tian Fu's reserves and other factors. Notice whether you can still enjoy the experience once the practical arrangements are secure.
+Your Wellbeing Palace is in Xu, with Lian Zhen (the Upright) and Tian Fu (the Treasury) together. The opposite palace, your Wealth Palace in Chen, holds Qi Sha (the Warrior). You're calmest with something worth throwing yourself into; idleness makes you restless. With Lian Zhen and Tian Fu in the same palace, the book allows for finding contentment while busy, while also distinguishing conditions involving harsh stars, Tian Fu's reserves and other factors. Notice whether you can still enjoy the experience once the practical arrangements are secure.
 
-As for timing: over these ten years, put your effort into the next generation and your own work and take more time over looking after your body and mind; this year, put your effort into looking after your body and mind and take more time over your work.
+As for timing: over these ten years, put your effort into the next generation and your own work and take more time over looking after your body and mind; this year, take more time over how you arrange your money.
 
 This book is a base map. How you walk the road ahead is still up to you; come back to these pages whenever you need them.

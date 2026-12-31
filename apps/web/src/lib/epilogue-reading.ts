@@ -1,4 +1,4 @@
-import {xingxiOf,citation} from '@guanwei/content';
+import {xingxiOf,citation,synthYearBrief} from '@guanwei/content';
 import type {Chart} from '@guanwei/ziwei';
 import type {ChapterReading} from './chapter-reading';
 import {EPILOGUE_READER_VERSION} from './reader-release';
@@ -44,9 +44,23 @@ export function alignReviewedChapters(chart:Chart,book:Chapter[]):Chapter[]{
  });
 }
 
+/** 今年章換咗綜合判讀版：書尾「時間」嗰句嘅「這一年」跟新章總覽，英日快照（同一段字）一齊改。 */
+function alignYearLine(book:readonly Chapter[],closing:Chapter):Chapter{
+ const year=book.find(c=>c.slug==='這一年')?.reading;
+ const at=closing.slots.indexOf('時間');
+ if(year?.writer!=='synthesis-v1'||at<0)return closing;
+ const parts=closing.text.split('\n\n');
+ const decade=parts[at]!.replace(/^時間上，|。$/g,'').split('；').filter(p=>!p.startsWith('這一年，'));
+ const clauses=[...decade,synthYearBrief(year.segments)].filter(Boolean);
+ const drop=!clauses.length;
+ if(!drop)parts[at]=`時間上，${clauses.join('；')}。`;
+ return {...closing,text:parts.filter((_,i)=>!drop||i!==at).join('\n\n'),slots:closing.slots.filter((_,i)=>!drop||i!==at)};
+}
+
 /** Summarize the final selected reading, never legacy poles, plain summaries or a count of good/bad stars. */
 export function withReadingEpilogue(chart:Chart,book:Chapter[]):Chapter[]{
- const old=book.find(c=>c.slug==='給你的話');if(!old)return book;
+ const closing=book.find(c=>c.slug==='給你的話');if(!closing)return book;
+ const old=alignYearLine(book,closing);
  const x=xingxiOf(chart);
  const profiles=copy.profiles as Record<string,{heading:string;text:string;chapters:string[]}[]>;
  const profile=x&&!x.borrowed?profiles[String(x.system.n)]:undefined;
@@ -78,15 +92,21 @@ export function withReadingEpilogue(chart:Chart,book:Chapter[]):Chapter[]{
  // Other systems use complete selected paragraphs, keeping their negations and modifiers intact.
  if(!segments.length)for(const {chapter:name,heading} of copy.fallback){
   const rows=sourceRows(book,[name]);if(!rows.length)continue;
+  // 綜合判讀章：書尾只引第一段嘅判斷，出處亦只跟嗰段；盤面理由句留喺財帛章，唔再抄一次（部分理由句亦未有英日譯文）
+  if(book.find(c=>c.slug===name)?.reading?.writer==='synthesis-v1'){
+   const lead=rows[0]!;
+   segments.push(derived(lead.statements!.filter(l=>l.kind!=='evidence').map(l=>l.text).join(''),heading,[name],[lead]));
+   continue;
+  }
   const relevant=rows.filter((s,i)=>i===0||s.text.startsWith('本盤'));
   segments.push(derived(relevant.map(s=>s.text).join(''),heading,[name],rows));
  }
- if(!segments.length)return book;
+ if(!segments.length)return book.map(ch=>ch===closing?old:ch);
  const oldParts=old.text.split('\n\n');
  for(const slot of ['時間','留白']){
   const i=old.slots.indexOf(slot);if(i>=0&&oldParts[i])segments.push({slot,text:oldParts[i]!,statements:[{text:oldParts[i]!,en:'',kind:'editorial-advice',source_ids:[`epilogue.retained.${slot}`],citations:[]}]});
  }
  const original={text:old.text,slots:[...old.slots],...(old.reading?{reading:old.reading}:{})};
  const reading:ChapterReading={format:'ming-expanded-v1',writer:EPILOGUE_READER_VERSION,segments,international:{text:old.text,slots:[...old.slots]},internationalSnapshot:original};
- return book.map(ch=>ch===old?{...old,text:segments.map(s=>s.text).join('\n\n'),slots:segments.map(s=>s.slot),reading}:ch);
+ return book.map(ch=>ch===closing?{...old,text:segments.map(s=>s.text).join('\n\n'),slots:segments.map(s=>s.slot),reading}:ch);
 }

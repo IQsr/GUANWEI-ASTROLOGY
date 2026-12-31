@@ -6,6 +6,7 @@ import { parseCastRequest, type CastRequest } from '@/lib/luokuan';
 import { bookDraft, keepBook, parseBookFields, readingContentVersion } from '@/lib/chengshu';
 import { castQuotaLeft, serverChengshu } from '@/lib/chengshu.server';
 import { createBookChapters } from '@/lib/mingshu';
+import { synthesisBooks } from '@/lib/synthesis-switch';
 import { getLocale } from 'next-intl/server';
 import { hans, isHans } from '@/lib/hans';
 import { englishChapters, englishTitle, isEnglish } from '@/lib/english';
@@ -119,8 +120,7 @@ export async function castChart(raw: unknown): Promise<CastOutcome> {
       place: req.place.label,
       birthSex: req.sex,
       birthInput: {...base,time:req.time,options:{timeBasis:req.timeBasis}},
-      // 綜合判讀層（docs/synthesis-switch-on-plan.md）：Vercel 環境變數 SYNTHESIS_BOOKS=1 先開，改完要 redeploy；只影響新書
-      synthesis: process.env.SYNTHESIS_BOOKS === '1',
+      synthesis: synthesisBooks(),
     });
     if (!chapters) {
       return { ok: false, code: 'NOT_IMPLEMENTED', message: 'NOT_IMPLEMENTED' };

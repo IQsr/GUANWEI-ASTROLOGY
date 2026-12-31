@@ -2,6 +2,7 @@ import 'server-only';
 import { cast } from '@guanwei/ziwei';
 import type { Chart as ZChart } from '@guanwei/ziwei/contract';
 import { createBookChapters } from '@/lib/mingshu';
+import { synthesisBooks } from '@/lib/synthesis-switch';
 import { chapterDrafts, type ChapterDraft } from '@/lib/chengshu';
 import { chartLayers } from '@/lib/layers.server';
 import type { ChartLayers } from '@/lib/layers';
@@ -43,7 +44,7 @@ export function sampleBook(): SampleBook | null {
   if (!r.ok) return null;
   /* 寫書嗰年 = build 嗰刻嘅農曆年（同真書一樣：寫低嗰年就唔變） */
   const year = lunarYearAt(new Date());
-  const sources = createBookChapters(r.value, { seed: SAMPLE_BOOK, year, solar: BIRTH.solar, place: BIRTH.place.label, birthSex: BIRTH.sex, birthInput: BIRTH });
+  const sources = createBookChapters(r.value, { seed: SAMPLE_BOOK, year, solar: BIRTH.solar, place: BIRTH.place.label, birthSex: BIRTH.sex, birthInput: BIRTH, synthesis: synthesisBooks() });
   if (!sources) return null;
   const drafts = chapterDrafts(sources, SAMPLE_BOOK);
   memo = {

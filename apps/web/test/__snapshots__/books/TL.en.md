@@ -308,12 +308,12 @@ Work with an element of change suits you; you're good at finding room within shi
 
 ### Your earnings and how you arrange resources
 
-With money you build up slowly: small amounts, over a long time, without fuss. Your Wealth Palace is in Chen with Tai Yin (the Moon), so earning money centres on planning, using resources and building them up. Tai Yang (the Sun) turns to Abundance in your opposite Wellbeing Palace, and the book gives the general order as establishing your standing first, then developing sources of income. In your chart, first building your standing and resources at work, then looking at how to expand your sources of income, fits the whole picture better than focusing only on immediate earnings.
+You're good at financial planning and putting money to use, and the results give you inner satisfaction.
 
 ### Feeling settled after you commit
 
-You like to be on the go; completely idle, you feel uneasy, and you're only comfortable with something to do. Your Wellbeing Palace is in Xu, with Tai Yang turning to Abundance and Ling Xing (Bell) also in this palace. Tai Yang brings activity and ambition, while Ling Xing adds mental restlessness; progress in work or earning money does not necessarily make it easy for you to stop. Read alongside the adaptability in your Career Palace and the effort you put into earning money, this palace asks whether you feel satisfied after being busy, rather than simply how much more you could get done.
+You like to be on the go; completely idle, you feel uneasy, and you're only comfortable with something to do. Your Wellbeing Palace is in Xu, with Tai Yang (the Sun) turning to Abundance and Ling Xing (Bell) also in this palace. Tai Yang brings activity and ambition, while Ling Xing adds mental restlessness; progress in work or earning money does not necessarily make it easy for you to stop. Read alongside the adaptability in your Career Palace and the effort you put into earning money, this palace asks whether you feel satisfied after being busy, rather than simply how much more you could get done.
 
-As for timing: over these ten years, put your effort into matters with elders and bosses and take more time over your love life; this year, put your effort into your own interests and state of mind and take more time over working with siblings and peers.
+As for timing: over these ten years, put your effort into matters with elders and bosses and take more time over your love life; this year, put your effort into your own plans and take more time over the next generation and your own work.
 
 This book is a base map. How you walk the road ahead is still up to you; come back to these pages whenever you need them.

@@ -300,12 +300,12 @@ Your Career Palace is in Xu (one of the twelve positions on the chart), with Lia
 
 ### Your earnings and how you arrange resources
 
-Your Wealth Palace is in Yin, with Wu Qu (the General) and Tian Xiang (the Minister) together. The opposite palace, your Wellbeing Palace in Shen, holds Po Jun (the Vanguard). You earn through a particular skill; your craft is your capital. The key is what work generates your income, without equating handling money with being good at managing it.
+You have substantial wealth and can also manage finances, developing a business from an established base; however, you face relatively large financial losses, and siblings or friends tend to take your money. Take particular care when working with others.
 
 ### Feeling settled after you commit
 
-Your Wellbeing Palace is in Shen, held by Po Jun. The opposite palace, your Wealth Palace in Yin, holds Wu Qu and Tian Xiang. You're full of ideas and often have original insights. When Po Jun sits alone, the book emphasises doing things yourself and readily wanting change, while distinguishing fresh ideas brought by supporting stars from the gap between ideas and action under Di Kong (Void) and Di Jie (Loss). Notice whether a new idea becomes something you can complete.
+Your Wellbeing Palace is in Shen, held by Po Jun (the Vanguard). The opposite palace, your Wealth Palace in Yin, holds Wu Qu (the General) and Tian Xiang (the Minister). You're full of ideas and often have original insights. When Po Jun sits alone, the book emphasises doing things yourself and readily wanting change, while distinguishing fresh ideas brought by supporting stars from the gap between ideas and action under Di Kong (Void) and Di Jie (Loss). Notice whether a new idea becomes something you can complete.
 
-As for timing: over these ten years, put your effort into matters with elders and bosses and take more time over your love life; this year, put your effort into looking after your body and mind and take more time over your work.
+As for timing: over these ten years, put your effort into matters with elders and bosses and take more time over your love life; this year, take more time over your work.
 
 This book is a base map. How you walk the road ahead is still up to you; come back to these pages whenever you need them.

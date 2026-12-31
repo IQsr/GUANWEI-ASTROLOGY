@@ -38,6 +38,8 @@ export function attachBookAnalysis(chart:Chart,book:Chapter[],ledger:BookAnalysi
   return book.map(ch=>output.find(c=>c.slug===ch.slug)!);
 
   function attach(ch:Chapter):Chapter{
+    // 綜合判讀章嘅判斷由 synthesis 卡自己核條件，唔喺呢本帳；唔好記成 source_pending
+    if(ch.reading?.writer==='synthesis-v1')return ch;
     const palace=ch.slug==='性格的骨架'?'命宮':ch.slug;
     const layer=ch.slug==='這一年'?'annual':ch.slug==='這十年'?'decade':'natal';
     const legacy=!ch.reading;
@@ -67,9 +69,11 @@ export function attachBookAnalysis(chart:Chart,book:Chapter[],ledger:BookAnalysi
       // Keep unconsumed pilot traces in the paid closing snapshot, not in the free chapter metadata.
       for(const d of ledger.decisions.filter(d=>!d.chapters.length))if(!decisions.some(v=>v.id===d.id))decisions.push(structuredClone(d));
       const selected=reading.segments.flatMap(s=>s.statements?.flatMap(l=>l.source_ids)??[]).filter(id=>id.startsWith('epilogue.selected.'));
-      const names=unique(selected.flatMap(id=>id.slice('epilogue.selected.'.length).split('.'))).filter(name=>byChapter.has(name));
+      const names=unique(selected.flatMap(id=>id.slice('epilogue.selected.'.length).split('.')));
       for(const name of names){
-        const upstream=byChapter.get(name)!;upstreamFocusIds.push(chapterFocusId(name));
+        upstreamFocusIds.push(chapterFocusId(name));
+        // 綜合判讀章冇呢本帳嘅決定，只記書尾引咗邊一章
+        const upstream=byChapter.get(name);if(!upstream)continue;
         for(const d of upstream.decisions)if(!decisions.some(v=>v.id===d.id))decisions.push(structuredClone(d));
       }
     }
